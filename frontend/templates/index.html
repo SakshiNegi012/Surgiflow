@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurgiFlow - Surgery Schedule</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='animate.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div id="liveClock"></div>
+
+    <h1 class="slide-up">🏥 Surgery Schedule</h1>
+    <div class="nav fade-in">
+      <a href="{{ url_for('add_surgery') }}" class="btn glow">➕ Add Surgery</a>
+      <a href="{{ url_for('dashboard') }}" class="btn glow">📊 Dashboard</a>
+      <a href="{{ url_for('opd') }}" class="btn glow">🩺 OPD</a>
+    </div>
+
+    <!-- Home dashboard summary -->
+    <div class="dashboard fade-in">
+      {% set total = surgeries|length %}
+      {% set emergencies = surgeries|selectattr('priority','equalto','Emergency')|list|length %}
+      {% set electives = surgeries|selectattr('priority','equalto','Elective')|list|length %}
+
+      <div class="card">
+        <div>🧾 Total Surgeries</div>
+        <strong>{{ total }}</strong>
+      </div>
+      <div class="card">
+        <div>🚨 Emergency</div>
+        <strong class="priority-emergency">{{ emergencies }}</strong>
+      </div>
+      <div class="card">
+        <div>🩺 Elective</div>
+        <strong class="priority-elective">{{ electives }}</strong>
+      </div>
+    </div>
+
+    <table class="fade-in">
+    <thead>
+      <tr>
+        <th>ID</th><th>Surgeon</th><th>Type</th><th>Theatre</th>
+        <th>Date</th><th>Start</th><th>End</th><th>Priority</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in surgeries %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.surgeon_name }}</td>
+        <td>{{ s.surgery_type }}</td>
+        <td>{{ s.operation_theatre_id }}</td>
+        <td>{{ s.date }}</td>
+        <td>{{ s.start_time }}</td>
+        <td>{{ s.end_time }}</td>
+        <td>{{ s.priority }}</td>
+        <td>
+          <a href="{{ url_for('edit_surgery', id=s.id) }}" class="edit">✏️</a>
+          <a href="{{ url_for('delete_surgery', id=s.id) }}" class="delete">🗑️</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="9">No surgeries found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  </div>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <script id="flashed_messages" type="application/json">{{ messages|tojson }}</script>
+    {% endif %}
+  {% endwith %}
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

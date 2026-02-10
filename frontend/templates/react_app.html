@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurgiFlow – Intelligent OT & Equipment Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='surgiflow.css') }}">
+  <!-- Existing styles if needed -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='animate.css') }}">
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React and Babel CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+  <!-- App -->
+  <script type="text/babel" src="{{ url_for('static', filename='dashboard_app.js') }}" data-presets="env,react"></script>
+</body>
+</html>

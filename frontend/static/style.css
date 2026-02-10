@@ -1,0 +1,75 @@
+/* ---- Base / layout ---- */
+:root{
+	--bg:#f4f7fb;
+	--card:#ffffff;
+	--muted:#6b7280;
+	--accent:#0b6efd; /* friendly blue */
+	--accent-2:#0d9488; /* teal for medical feel */
+	--danger:#ef4444;
+	--success:#10b981;
+	--radius:10px;
+	--glass: rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:#ffffff;color:#0f172a}
+
+.container{max-width:920px;margin:28px auto;padding:20px}
+
+.card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 6px 18px rgba(8,15,52,0.06)}
+
+/* ---- Header / clock ---- */
+#liveClock{font-size:0.95rem;color:var(--muted);text-align:right;margin-bottom:8px}
+
+/* Home page larger header */
+h1{margin:6px 0 18px;font-size:2.4rem;color:#06347a;letter-spacing:0.4px}
+
+/* Dashboard cards on home page */
+.dashboard{display:flex;gap:14px;margin:18px 0 22px}
+.dashboard .card{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:18px;border-radius:14px}
+.card strong{font-size:1.7rem;color:#07306d;display:block;margin-top:8px}
+
+/* Bigger buttons for home nav */
+.nav .btn{padding:12px 18px;font-size:1.05rem;border-radius:12px}
+.nav .btn .icon{margin-right:8px}
+.nav .btn:hover{transform:translateY(-3px);transition:transform .18s ease}
+
+/* ---- Form ---- */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.form label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px}
+.form input[type="text"],.form input[type="date"],.form input[type="time"],.form select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #e6eef8;background:linear-gradient(180deg,#fff,#fbfdff);font-size:0.95rem}
+.form .full{grid-column:1 / -1}
+
+.helper{font-size:0.8rem;color:var(--muted);margin-top:6px}
+
+/* ---- Buttons ---- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+.btn.glow{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;box-shadow:0 6px 20px rgba(11,110,253,0.18)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,110,253,0.12)}
+.btn[disabled]{opacity:0.6;cursor:not-allowed}
+
+.btn .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.4);border-top-color:rgba(255,255,255,0.95);border-radius:50%;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- Toast ---- */
+.toast{transition:all .25s ease;opacity:1}
+
+/* ---- Responsive ---- */
+@media (max-width:720px){
+	.form{grid-template-columns:1fr}
+	h1{font-size:1.3rem}
+	.container{padding:12px}
+}
+
+/* ---- Table / small UI pieces used elsewhere ---- */
+.list{margin-top:12px;border-radius:8px;overflow:hidden}
+.list table{width:100%;border-collapse:collapse}
+.list th,.list td{padding:10px;border-bottom:1px solid #eef3fb;text-align:left}
+.priority-emergency{color:var(--danger);font-weight:700}
+.priority-elective{color:var(--accent-2)}
+
+/* subtle animations */
+.fade-in{animation:fadeIn 420ms ease both}
+.slide-up{animation:slideUp 420ms ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideUp{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Surgery - SurgiFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='animate.css') }}">
+</head>
+<body>
+  <div id="liveClock"></div>
+  <h1 class="slide-up">✏️ Edit Surgery</h1>
+
+  <form method="POST" class="form fade-in" id="editSurgeryForm" data-enhanced="true" novalidate>
+    <div>
+      <label for="surgeon_name">Surgeon Name</label>
+      <input id="surgeon_name" name="surgeon_name" type="text" placeholder="e.g. Dr. A. Kumar" value="{{ surgery.surgeon_name }}" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="surgery_type">Surgery Type</label>
+      <input id="surgery_type" name="surgery_type" type="text" placeholder="e.g. Appendectomy" value="{{ surgery.surgery_type }}" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="operation_theatre_id">Theatre ID</label>
+      <input id="operation_theatre_id" name="operation_theatre_id" type="text" placeholder="e.g. OT-3" value="{{ surgery.operation_theatre_id }}" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" value="{{ surgery.date }}" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="start_time">Start Time</label>
+      <input id="start_time" name="start_time" type="time" value="{{ surgery.start_time }}" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="end_time">End Time</label>
+      <input id="end_time" name="end_time" type="time" value="{{ surgery.end_time }}" required aria-required="true">
+    </div>
+
+    <div class="full">
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority" required aria-required="true">
+        <option value="Emergency" {% if surgery.priority == 'Emergency' %}selected{% endif %}>Emergency</option>
+        <option value="Elective" {% if surgery.priority == 'Elective' %}selected{% endif %}>Elective</option>
+      </select>
+    </div>
+
+    <div class="full">
+      <button type="submit" class="btn glow" id="saveEditBtn"><span class="btnLabel">💾 Update Surgery</span><span class="spinner" aria-hidden="true" style="display:none;margin-left:8px"></span></button>
+      <a href="{{ url_for('index') }}" class="btn ghost" style="margin-left:10px">← Back</a>
+    </div>
+  </form>
+
+  <a href="{{ url_for('index') }}" class="btn glow">← Back</a>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <script id="flashed_messages" type="application/json">{{ messages|tojson }}</script>
+    {% endif %}
+  {% endwith %}
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

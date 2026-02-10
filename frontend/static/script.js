@@ -1,0 +1,72 @@
+// Simple toast/notification function used by templates
+function showToast(message) {
+	try {
+		const msg = typeof message === 'object' ? (message.message || JSON.stringify(message)) : String(message);
+		const containerId = 'surgiflow_toast_container';
+		let container = document.getElementById(containerId);
+		if (!container) {
+			container = document.createElement('div');
+			container.id = containerId;
+			Object.assign(container.style, {position: 'fixed', bottom: '20px', right: '20px', zIndex: 9999});
+			document.body.appendChild(container);
+		}
+
+		const toast = document.createElement('div');
+		toast.className = 'toast';
+		toast.textContent = msg;
+		Object.assign(toast.style, {background: 'rgba(3,37,65,0.92)', color: '#fff', padding: '10px 12px', borderRadius: '8px', marginTop: '8px', boxShadow: '0 6px 16px rgba(3,37,65,0.18)'});
+		container.appendChild(toast);
+		// auto-dismiss
+		setTimeout(() => { toast.style.opacity = '0'; toast.style.transform = 'translateY(8px)'; }, 3000);
+		setTimeout(() => { if (toast.parentNode) toast.parentNode.removeChild(toast); }, 3600);
+	} catch (e) { console.error('showToast error:', e); }
+}
+
+// Live clock for the top of the page
+function startClock() {
+	const el = document.getElementById('liveClock');
+	if (!el) return;
+	function update() {
+		const now = new Date();
+		el.textContent = now.toLocaleString();
+	}
+	update();
+	setInterval(update, 1000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+	startClock();
+		// Enhance all forms that opt-in via data-enhanced="true"
+		document.querySelectorAll('form[data-enhanced="true"]').forEach(form => {
+			form.addEventListener('submit', (e) => {
+				// basic client-side validation for date/start/end presence
+				const dateEl = form.querySelector('[name="date"]');
+				const startEl = form.querySelector('[name="start_time"]');
+				const endEl = form.querySelector('[name="end_time"]');
+				const date = dateEl ? dateEl.value : null;
+				const start = startEl ? startEl.value : null;
+				const end = endEl ? endEl.value : null;
+				if ((dateEl || startEl || endEl) && (!date || !start || !end)) {
+					e.preventDefault(); showToast('Please fill date, start time and end time'); return;
+				}
+				if (start && end && start >= end) { e.preventDefault(); showToast('End time must be after start time'); return; }
+
+				// find first submit button inside form and toggle spinner
+				const submitBtn = form.querySelector('button[type="submit"]');
+				if (submitBtn) {
+					submitBtn.setAttribute('disabled','');
+					const spinner = submitBtn.querySelector('.spinner');
+					if (spinner) spinner.style.display = 'inline-block';
+				}
+			});
+		});
+		// If server emitted flashed messages as JSON in a script#flashed_messages, parse and show them.
+		try {
+			const flashed = document.getElementById('flashed_messages');
+			if (flashed && flashed.textContent) {
+				const msgs = JSON.parse(flashed.textContent);
+				if (Array.isArray(msgs)) msgs.forEach(m => showToast(m));
+				else showToast(msgs);
+			}
+		} catch (e) { console.warn('Could not parse flashed messages', e); }
+});

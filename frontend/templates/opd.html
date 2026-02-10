@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPD Schedule - SurgiFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='animate.css') }}">
+</head>
+<body>
+  <div id="liveClock"></div>
+  <h1 class="slide-up">🏥 OPD Appointments</h1>
+
+  <form method="POST" class="form fade-in" id="addOpdForm" data-enhanced="true" novalidate>
+    <div>
+      <label for="patient_name">Patient Name</label>
+      <input id="patient_name" name="patient_name" type="text" placeholder="e.g. John Doe" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="doctor_name">Doctor Name</label>
+      <input id="doctor_name" name="doctor_name" type="text" placeholder="e.g. Dr. Smith" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="department">Department</label>
+      <input id="department" name="department" type="text" placeholder="e.g. Ophthalmology" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="date">Date</label>
+      <input id="date" name="date" type="date" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="start_time">Start Time</label>
+      <input id="start_time" name="start_time" type="time" required aria-required="true">
+    </div>
+
+    <div>
+      <label for="end_time">End Time</label>
+      <input id="end_time" name="end_time" type="time" required aria-required="true">
+    </div>
+
+    <div class="full">
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority" required aria-required="true">
+        <option value="Normal">Normal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+    </div>
+
+    <div class="full">
+      <button type="submit" class="btn glow" id="saveOpdBtn"><span class="btnLabel">💾 Save Appointment</span><span class="spinner" aria-hidden="true" style="display:none;margin-left:8px"></span></button>
+      <a href="{{ url_for('index') }}" class="btn ghost" style="margin-left:10px">← Back</a>
+    </div>
+  </form>
+
+  <table class="fade-in">
+    <thead>
+      <tr>
+        <th>Patient</th><th>Doctor</th><th>Department</th>
+        <th>Date</th><th>Start</th><th>End</th><th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in opd_list %}
+      <tr>
+        <td>{{ o.patient_name }}</td>
+        <td>{{ o.doctor_name }}</td>
+        <td>{{ o.department }}</td>
+        <td>{{ o.appointment_date }}</td>
+        <td>{{ o.start_time }}</td>
+        <td>{{ o.end_time }}</td>
+        <td>{{ o.priority }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">No appointments found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{{ url_for('index') }}" class="btn glow">← Back</a>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <script id="flashed_messages" type="application/json">{{ messages|tojson }}</script>
+    {% endif %}
+  {% endwith %}
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

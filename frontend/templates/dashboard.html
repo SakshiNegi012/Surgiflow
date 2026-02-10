@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SurgiFlow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='animate.css') }}">
+</head>
+<body>
+  <div id="liveClock"></div>
+  <h1 class="slide-up">📊 Surgery Dashboard</h1>
+
+  <div class="stats fade-in">
+    <div class="card glow">🧾 Total Surgeries<br><strong>{{ total }}</strong></div>
+    <div class="card glow">🚨 Emergency<br><strong>{{ emergencies }}</strong></div>
+    <div class="card glow">🩺 Elective<br><strong>{{ electives }}</strong></div>
+  </div>
+
+  <a href="{{ url_for('index') }}" class="btn glow">← Back</a>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <script id="flashed_messages" type="application/json">{{ messages|tojson }}</script>
+    {% endif %}
+  {% endwith %}
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
